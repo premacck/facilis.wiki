@@ -6,6 +6,8 @@ Welcome to the facilis wiki!
 ```
 class MainActivity : BaseCardActivity() {
 
+    //...
+
     override fun getFragmentContainer(): Int = R.id.fragmentContainer
 }
 ```
