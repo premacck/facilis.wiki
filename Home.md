@@ -4,7 +4,7 @@ Welcome to the facilis wiki!
 
 - First, create an activity with `BaseCardActivity()` as superClass and return your fragment container ViewGroup(generally an empty FrameLayout) in getFragmentContainer()
 ```
-class SelectionActivity : BaseCardActivity() {
+class MainActivity : BaseCardActivity() {
 
     override fun getFragmentContainer(): Int = R.id.fragmentContainer
 }
