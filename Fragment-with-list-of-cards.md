@@ -1,5 +1,57 @@
 To create a fragment containing a horizontal list of cards:
-- Create a container fragment (to contain the child card fragments in the `ViewPager`) with `BaseCardListContainerFragment() as the superclass:
+
+- ### Child Fragment
+  - Create a child card fragment (to be contained in the parent container fragment's `ViewPager`) with `BaseCardListChildFragment() as the superclass:
+```
+class ListOfCardsChildFragment : BaseCardListChildFragment() {
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? =
+            inflater.inflate(R.layout.fragment_list_of_cards_child, container, false)
+
+    /**
+     * Return the Drag area that should be used for swipe gestures, return null for no drag gesture implementations
+     */
+    override fun getDragView(): View? = dragArea
+
+    /**
+     * Return the root view (preferably a CardView) of the fragment
+     */
+    override fun getRootView(): ViewGroup? = rootCard
+
+    /**
+     * Return the Drag handle resource ID to toggle visibility during transition
+     */
+    override fun dragHandleId(): Int = R.id.drag_handle_image
+}
+```
+  - Sample XML of the child fragment (refer to styles.xml for style templates):
+```
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/MatchParentMatchParent"
+    android:animateLayoutChanges="true">
+
+    <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/rootCard"
+        style="@style/CardView.WrapHeight"
+        android:layout_centerInParent="true">
+
+        <!--Do whatever here-->
+
+        <ImageView
+            style="@style/DragHandleLight"
+            android:contentDescription="@string/drag_handle" />
+
+        <View
+            android:id="@+id/dragArea"
+            style="@style/DragAreaWrap" />
+
+    </androidx.cardview.widget.CardView>
+
+</RelativeLayout>
+```
+
+- ### Container Fragment
+  - Create a container fragment (to contain the child card fragments in the `ViewPager`) with `BaseCardListContainerFragment() as the superclass:
 ```
 class ListOfCardsContainerFragment : BaseCardListContainerFragment() {
 
